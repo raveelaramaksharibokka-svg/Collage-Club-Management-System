@@ -17,7 +17,7 @@ Team Leader:
 
 1. Bokka Raveela Ramakshari
 
-GitHub: https://github.com/raveelaramaksharibokka-svg/Collage-Club-Management-System
+   GitHub: https://github.com/raveelaramaksharibokka-svg/Collage-Club-Management-System
 
 Team Members:
 2. B John Sailesh
