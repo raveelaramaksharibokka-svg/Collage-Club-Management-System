@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>College Club Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+  <span class="brand">College Club Management System</span>
+  <nav aria-label="Main"><a href="#home" data-n="home">Home</a><a href="#clubs" data-n="clubs">Clubs</a><a href="#events" data-n="events">Events</a><a href="#admin" data-n="admin">Admin view</a></nav><span id="who" class="who"></span><button class="btn alt" id="out" type="button">Log out</button>
+</div></header>
+<div id="gate"><div class="card">
+<h1 style="font-size:2rem">Log in</h1><p class="lead">Choose your role to continue.</p>
+<div class="seg" id="roles"><button type="button" data-r="student" aria-pressed="true">Student</button><button type="button" data-r="coordinator" aria-pressed="false">Coordinator</button><button type="button" data-r="admin" aria-pressed="false">Admin</button></div>
+<form id="lf" autocomplete="off"><label><span id="lidl">Roll number</span><input id="lid" required></label><label>Password<input id="lpw" type="password" required></label>
+<div class="acts"><button class="btn" type="submit">Log in</button><button class="btn alt" type="button" id="newst">Create student account</button></div><p class="err" id="le" role="alert"></p></form>
+<p class="saved" id="lhint"></p><p class="saved">Demo only: accounts live in this browser and aren’t secure.</p>
+</div></div>
+<main>
+<div id="studentView">
+  <section id="home" class="hero">
+    <div>
+      <h1>Every club, one place.</h1>
+      <p class="lead">Browse clubs, join up to three, and register for events. Save your student details first, then explore.</p>
+      <div class="seats" id="seats" aria-label="Your club seats"></div>
+      <p class="saved" id="seatNote"></p>
+    </div>
+    <form class="card" id="sf" autocomplete="off">
+      <h3>Student details</h3>
+      <label>Full name<input id="sn" required maxlength="60" placeholder="e.g. Asha Verma"></label>
+      <label>Roll number<input id="sr" required maxlength="20" placeholder="e.g. 22CS101"></label>
+      <div class="g2"><label>Branch<input id="sb" required maxlength="20" placeholder="e.g. CSE"></label><label>Section<input id="ss" required maxlength="4" placeholder="e.g. A"></label></div>
+      <button class="btn" type="submit">Save student details</button>
+      <p class="saved" id="sv"></p>
+    </form>
+  </section>
+  <section id="clubs">
+    <h2>Explore our clubs</h2>
+    <p class="lead">Pick what fits your interests. You can join a maximum of three clubs.</p>
+    <label class="search">Search clubs<input id="q" type="search" placeholder="Name or category"></label>
+    <div class="grid" id="clubGrid"></div>
+  </section>
+  <section id="events">
+    <h2>Upcoming events</h2>
+    <div class="grid" id="evGrid" style="grid-template-columns:1fr"></div>
+  </section>
+</div>
+<div id="adminView">
+  <section>
+    <h2>Admin view</h2>
+    <p class="lead">Add clubs and events, and monitor student records.</p>
+    <div class="forms">
+      <form class="card" id="cf" autocomplete="off">
+        <h3>Add a club</h3>
+        <label>Club name<input id="cn" required maxlength="40"></label>
+        <label>Category<select id="cc"><option>Arts</option><option>Technology</option><option>Sports</option><option>Literature</option><option>Social</option></select></label>
+        <label>Description<textarea id="cd" rows="2" required maxlength="140"></textarea></label>
+        <button class="btn" type="submit">Add club</button>
+      </form>
+      <form class="card" id="ef" autocomplete="off">
+        <h3>Add an event</h3>
+        <label>Event name<input id="en" required maxlength="50"></label>
+        <label>Club<select id="ec"></select></label>
+        <div class="g2"><label>Date<input id="ed" type="date" required></label><label>Venue<input id="ev" required maxlength="40" placeholder="e.g. Main Auditorium"></label></div>
+        <button class="btn" type="submit">Add event</button>
+        <p class="err" id="ee" role="alert"></p>
+      </form>
+    </div>
+  </section>
+  <section>
+    <h2>Student membership records</h2>
+    <div class="scroll"><table><thead><tr><th>Student</th><th>Roll no.</th><th>Branch / section</th><th>Club joined</th></tr></thead><tbody id="mt"></tbody></table></div>
+  </section>
+  <section>
+    <h2>Event registrations</h2>
+    <div class="scroll"><table><thead><tr><th>Student</th><th>Event</th><th>Club</th><th>Date</th><th>Venue</th></tr></thead><tbody id="rt"></tbody></table></div>
+  </section>
+  <section><button class="btn alt" id="reset" type="button">Reset demo data</button></section>
+</div>
+</main>
+<dialog id="mreg" aria-labelledby="mtitle">
+<form id="mf" autocomplete="off">
+<h2 id="mtitle" style="font-size:1.3rem">Create your student account</h2>
+<p class="saved" id="mstep"></p><div class="pbar" id="mbar"><i></i><i></i><i></i><i></i></div>
+<div class="rs" data-s="1"><label>Full name<input id="mname" required maxlength="60"></label><label>Roll number<input id="mroll" required maxlength="20"></label><label>College email<input id="memail" type="email" required maxlength="80"></label><label>Password (6 or more characters)<input id="mpw" type="password" required minlength="6" maxlength="40"></label><p class="err" id="merr" role="alert"></p></div>
+<div class="rs" data-s="2" hidden><div class="g2"><label>Branch<select id="mbranch"><option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>MECH</option><option>CIVIL</option></select></label><label>Section<input id="msec" required maxlength="4"></label></div><label>Year of study<select id="myear"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+<div class="rs" data-s="3" hidden><p class="lead">Pick up to 3 clubs to join now. You can change this later.</p><div id="mpicks"></div></div>
+<div class="rs" data-s="4" hidden><div class="card" id="mrev"></div><label style="margin-top:12px"><input type="checkbox" id="magree" required>I agree to follow the club code of conduct.</label></div>
+<div class="acts"><button type="button" class="btn alt" id="mcancel">Cancel</button><span style="flex:1"></span><button type="button" class="btn alt" id="mback">Back</button><button type="button" class="btn" id="mnext">Next</button></div>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
